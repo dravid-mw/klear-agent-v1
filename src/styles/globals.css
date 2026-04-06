@@ -1,0 +1,225 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  height: 100%;
+}
+
+body, #root {
+  height: 100%;
+  overflow: hidden;   /* prevent body-level scroll — each region owns its scroll */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body1);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-heading);
+}
+
+input, textarea {
+  font-family: var(--font-body);
+  font-size: var(--text-body1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-gray-light); border-radius: 4px; }
+
+/* ── App shell — fills exactly the viewport below the fixed TopNav ── */
+.app-shell {
+  display: flex;
+  height: calc(100vh - var(--nav-height));
+  margin-top: var(--nav-height);
+  overflow: hidden;
+  min-height: 0;   /* let flex children shrink below their intrinsic size */
+}
+
+/* ── Shared split-view layout (chat panel + main) ── */
+.split-view {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.split-view__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Klear DS Buttons ── */
+/* Primary: #2299CC fill, white text, Mulish Bold 14.4px, radius 10px, padding 12/20 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-lm);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  height: 46px;
+  white-space: nowrap;
+}
+.btn-primary:hover  { background: var(--color-primary-hover); }
+.btn-primary:active { background: #176699; }
+
+/* Primary Small: same style, smaller */
+.btn-primary--sm {
+  font-size: var(--text-btn-s);
+  padding: 8px 16px;
+  height: 36px;
+}
+
+/* Secondary: white bg, #8091A5 border, #8091A5 text */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-white);
+  color: var(--color-text-slate);
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-lm);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-text-slate);
+  cursor: pointer;
+  transition: all 0.15s;
+  height: 46px;
+  white-space: nowrap;
+}
+.btn-secondary:hover  { border-color: var(--color-primary); color: var(--color-primary); }
+
+.btn-secondary--sm {
+  font-size: var(--text-btn-s);
+  padding: 8px 16px;
+  height: 36px;
+}
+
+/* Tertiary: no bg/border, primary text */
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-lm);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  height: 46px;
+  white-space: nowrap;
+}
+.btn-tertiary:hover { background: var(--color-primary-light); }
+
+.btn-tertiary--sm {
+  font-size: var(--text-btn-s);
+  padding: 8px 12px;
+  height: 36px;
+}
+
+/* Icon-only button */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-icon:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-light); }
+
+/* ── DS Input ── */
+.ds-input {
+  width: 100%;
+  height: 46px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0 var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-body1);
+  color: var(--color-text);
+  transition: border-color 0.15s;
+  outline: none;
+}
+.ds-input::placeholder { color: var(--color-text-muted); }
+.ds-input:focus { border-color: var(--color-border-focus); }
+
+/* ── DS Card ── */
+.ds-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── DS Status Badges ── */
+.ds-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+.ds-badge--setup      { background: var(--badge-setup-bg);      color: var(--badge-setup-text); }
+.ds-badge--discovery  { background: var(--badge-discovery-bg);  color: var(--badge-discovery-text); }
+.ds-badge--outreach   { background: var(--badge-outreach-bg);   color: var(--badge-outreach-text); }
+.ds-badge--recruiting { background: var(--badge-recruiting-bg); color: var(--badge-recruiting-text); }
+
+/* ── DS Typography helpers ── */
+.ds-page-title    { font-family: var(--font-heading); font-size: var(--text-page-title);    font-weight: 700; color: var(--color-dark); }
+.ds-section-title { font-family: var(--font-heading); font-size: var(--text-section-title); font-weight: 400; color: var(--color-dark); }
+.ds-modal-title   { font-family: var(--font-heading); font-size: var(--text-modal-title);   font-weight: 700; color: var(--color-dark); }
+.ds-body1         { font-family: var(--font-body);    font-size: var(--text-body1);         font-weight: 400; color: var(--color-text); }
+.ds-body1-bold    { font-family: var(--font-body);    font-size: var(--text-body1);         font-weight: 700; color: var(--color-text); }
+.ds-body2         { font-family: var(--font-body);    font-size: var(--text-body2);         font-weight: 400; color: var(--color-text-secondary); }
+.ds-link          { font-family: var(--font-heading); font-size: var(--text-link);          font-weight: 700; color: var(--color-primary); cursor: pointer; }
+
+/* Utilities */
+.text-primary   { color: var(--color-primary); }
+.text-muted     { color: var(--color-text-muted); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-slate     { color: var(--color-text-slate); }
+.font-heading   { font-family: var(--font-heading); }
+.font-bold      { font-weight: 700; }

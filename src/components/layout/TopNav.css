@@ -1,0 +1,114 @@
+.top-nav {
+  height: var(--nav-height);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.top-nav__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.top-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-nav__logo-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--color-dark);
+  letter-spacing: -0.3px;
+}
+
+.top-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.top-nav__link {
+  font-family: var(--font-heading);
+  font-size: var(--text-tab-secondary);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
+}
+
+.top-nav__link:hover {
+  color: var(--color-text);
+}
+
+.top-nav__link--active {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.top-nav__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.top-nav__icon-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: background 0.15s;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.top-nav__icon-btn:hover {
+  background: var(--color-gray-lightest);
+  color: var(--color-dark);
+}
+
+.top-nav__icon-btn--has-dot .top-nav__dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--color-danger);
+  border-radius: 50%;
+  border: 1.5px solid white;
+}
+
+.top-nav__user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-left: var(--space-2);
+  font-family: var(--font-heading);
+}
+
+.top-nav__avatar {
+  width: 30px;
+  height: 30px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+}

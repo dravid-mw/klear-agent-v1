@@ -1,0 +1,101 @@
+/* ── ChatPanel — left-side AI chat column in split views ── */
+
+.chat-panel {
+  width: 300px;
+  min-width: 280px;
+  max-width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-right: 1px solid var(--color-border);
+  overflow: hidden;
+  height: 100%;      /* fills app-shell height */
+  min-height: 0;
+}
+
+.chat-panel__messages {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;     /* critical: lets flex child shrink so scroll kicks in */
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.chat-panel__messages::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-panel__messages::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Input row ── */
+.chat-panel__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-white);
+  flex-shrink: 0;
+}
+
+.chat-panel__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-dark);
+  background: transparent;
+  min-width: 0;
+}
+.chat-panel__input::placeholder { color: var(--color-text-muted); }
+
+.chat-panel__attach-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  font-size: 11px;
+  transition: all 0.15s;
+  cursor: pointer;
+  background: none;
+}
+.chat-panel__attach-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.chat-panel__send-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chat-panel__send-btn--active {
+  background: var(--color-primary);
+  color: white;
+}
+.chat-panel__send-btn:disabled {
+  cursor: default;
+}

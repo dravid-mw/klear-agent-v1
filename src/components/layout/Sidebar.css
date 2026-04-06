@@ -1,0 +1,250 @@
+/* ── Sidebar shell ── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-gray-lightest);
+  border-right: 1px solid var(--color-border);
+  transition: width 0.22s ease, min-width 0.22s ease;
+  position: relative;
+
+  /* Sticky — never scrolls with the page */
+  height: 100%;
+  overflow: hidden;        /* clips content */
+  overflow-y: hidden;      /* belt-and-suspenders: no vertical scroll */
+}
+
+.sidebar--collapsed {
+  width: 52px;
+  min-width: 52px;
+}
+
+/* ── Header ── */
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+  min-height: 52px;
+  gap: 8px;
+}
+
+.sidebar__header--projects {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Campaign name row */
+.sidebar__campaign-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar__campaign-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary-light);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__campaign-name {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Logo (projects mode) */
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar__logo-text {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+/* Collapse toggle button */
+.sidebar__toggle {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-slate);
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.sidebar__toggle:hover {
+  background: var(--color-border);
+  color: var(--color-dark);
+}
+
+/* ── Nav ── */
+.sidebar__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.sidebar__nav::-webkit-scrollbar { display: none; }
+
+/* ── Nav Item ── */
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-main);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+  min-height: 36px;
+}
+
+.sidebar--collapsed .sidebar__item {
+  justify-content: center;
+  padding: 8px;
+  gap: 0;
+}
+
+.sidebar__item:hover {
+  background: var(--color-border-light);
+  color: var(--color-dark);
+}
+
+.sidebar__item--active {
+  color: var(--color-primary) !important;
+  background: var(--color-white) !important;
+  font-weight: 700 !important;
+}
+
+/* ── Icons ── */
+.sidebar__icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+  color: var(--color-text-slate);
+  flex-shrink: 0;
+  transition: color 0.13s;
+}
+
+.sidebar__item--active .sidebar__icon,
+.sidebar__item:hover .sidebar__icon {
+  color: inherit;
+}
+
+.sidebar__icon--sub {
+  font-size: 12px;
+}
+
+/* ── Label ── */
+.sidebar__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Email group ── */
+.sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sidebar__group-toggle {
+  width: 100%;
+}
+
+.sidebar__chevron {
+  font-size: 9px;
+  color: var(--color-text-slate);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Sub-items (indented) */
+.sidebar__group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 12px;
+}
+
+.sidebar__item--sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  padding: 6px 10px;
+  min-height: 32px;
+}
+.sidebar__item--sub.sidebar__item--active {
+  font-weight: 700;
+}
+
+/* Collapsed email sub-icons */
+.sidebar__group-items--collapsed {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* ── Bottom ── */
+.sidebar__bottom {
+  flex-shrink: 0;
+  padding: 6px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin-bottom: 6px;
+}
+
+.sidebar__item--back {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+.sidebar__item--back:hover {
+  color: var(--color-dark);
+}
+.sidebar__item--back .sidebar__icon {
+  font-size: 12px;
+}

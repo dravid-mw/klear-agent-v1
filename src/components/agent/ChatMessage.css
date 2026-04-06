@@ -1,0 +1,255 @@
+/* ── Base message row ── */
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* ── User messages ─────────────────────────────────── */
+.chat-msg--user {
+  justify-content: flex-end;
+}
+
+.chat-msg__user-bubble {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 18px 18px 4px 18px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--color-dark);
+  max-width: 82%;
+  line-height: 1.55;
+}
+
+/* File upload bubble */
+.chat-msg__files-bubble {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  max-width: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.chat-msg__files-text {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: pre-line;
+}
+.chat-msg__file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--color-dark);
+}
+.chat-msg__file-thumb {
+  width: 28px;
+  height: 28px;
+  background: var(--color-border);
+  border-radius: 4px;
+  background-image: url('https://i.pravatar.cc/28?img=5');
+  background-size: cover;
+}
+.chat-msg__file-size {
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+/* ── Agent avatar — Figma node 4169:344486 ─────────── */
+.chat-msg--agent {
+  align-items: flex-start;
+}
+
+.agent-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  /* Agent purple-light → teal: matches Figma gradient exactly */
+  background: linear-gradient(135deg, #6959A2 0%, #28BBBB 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+/* Klear faceted gem logo — ~18×14 px inside the 32 px circle */
+.agent-avatar__logo {
+  width: 18px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+  /* Ensure crisp rendering at small size */
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ── Agent body ────────────────────────────────────── */
+.chat-msg__agent-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Action-complete label above bubble */
+.chat-msg__action-complete {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--color-success);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  margin-bottom: 2px;
+}
+
+/* ── Agent bubble — matches Figma exactly ──────────── */
+.chat-msg__agent-bubble {
+  /* UI/Gray-Lightest bg, no border, rounded except top-left */
+  background: var(--color-gray-lightest);
+  border-radius: 0 20px 20px 20px;
+  box-shadow: 0 5px 10px -5px rgba(0, 0, 0, 0.10);
+  padding: 16px 20px;
+  max-width: 92%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Typing indicator inside a bubble */
+.chat-msg__thinking {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  /* Same bubble style */
+  background: var(--color-gray-lightest);
+  border-radius: 0 20px 20px 20px;
+  box-shadow: 0 5px 10px -5px rgba(0, 0, 0, 0.10);
+  padding: 14px 18px;
+  width: fit-content;
+}
+.chat-msg__thinking span {
+  width: 6px;
+  height: 6px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  animation: bubble-bounce 1.2s infinite;
+}
+.chat-msg__thinking span:nth-child(2) { animation-delay: 0.2s; }
+.chat-msg__thinking span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bubble-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%            { transform: translateY(-4px); }
+}
+
+/* ── Message text ── */
+.chat-msg__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-main);
+  line-height: 1.6;
+  white-space: pre-line;   /* preserve \n in multi-line messages */
+}
+
+/* ── Summary block ── */
+.chat-msg__summary {
+  background: var(--color-white);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── CTA button inside agent bubble ── */
+.chat-msg__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  align-self: flex-start;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.chat-msg__cta-btn:hover { background: var(--color-primary-hover); }
+.chat-msg__cta-btn i { font-size: 11px; }
+
+/* ── Options (radio group) ── */
+.chat-msg__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+.chat-msg__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-dark);
+  cursor: pointer;
+}
+.chat-msg__option input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--color-primary);
+}
+.chat-msg__other-input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 13px;
+  width: 160px;
+  outline: none;
+  font-family: var(--font-body);
+}
+.chat-msg__other-input:focus { border-color: var(--color-primary); }
+
+.chat-msg__option-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+
+/* ── Generic button helpers (used in options) ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+}
+.btn--sm { font-size: 12px; padding: 5px 12px; }
+.btn--primary { background: var(--color-primary); color: white; }
+.btn--primary:hover { background: var(--color-primary-hover); }
+.btn--ghost { background: transparent; color: var(--color-text-secondary); font-size: 12px; }
+.btn--ghost:hover { color: var(--color-text); }

@@ -1,0 +1,203 @@
+.shortlist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.shortlist-actions-btn {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-dark);
+  cursor: pointer;
+}
+
+.shortlist-toolbar__right {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.shortlist-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.shortlist-table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;   /* required for flex scroll */
+}
+
+/* Toolbar new styles */
+.shortlist-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.shortlist-toolbar__count {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shortlist-toolbar__count i { color: var(--color-primary); }
+
+.shortlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+
+.shortlist-table thead tr {
+  background: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.shortlist-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.shortlist-table__sort {
+  color: var(--color-primary) !important;
+  cursor: pointer;
+}
+
+.shortlist-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-dark);
+  vertical-align: middle;
+  background: var(--color-white);
+}
+
+.shortlist-table__row--selected td {
+  background: var(--color-primary-light);
+}
+
+.shortlist-table__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.shortlist-table__name {
+  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--color-dark);
+}
+
+.shortlist-table__platforms {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.shortlist-table__platform {
+  font-size: 9px;
+  color: var(--color-text-muted);
+}
+
+.shortlist-table__email-val {
+  color: var(--color-text-secondary);
+}
+
+.shortlist-table__fetching {
+  color: var(--color-primary);
+  font-style: italic;
+  font-size: 11px;
+}
+
+.shortlist-table__dash { color: var(--color-text-muted); }
+
+.shortlist-table__flag { margin-right: 4px; }
+.shortlist-table__pct { font-weight: 600; }
+
+.shortlist-table__more {
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* Vetting Panel */
+.vetting-panel {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.vetting-item__num {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 3px;
+}
+
+.vetting-item__desc {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.vetting-add {
+  font-size: 12px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vetting-skip {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.shortlist-footer {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
