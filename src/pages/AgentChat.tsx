@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Sidebar } from '../components/layout/Sidebar';
 import { ChatMessage, type Message } from '../components/agent/ChatMessage';
+import { AttachDropdown } from '../components/ui/AttachDropdown';
 import { campaigns } from '../data/mockData';
 import './AgentChat.css';
 
@@ -124,6 +125,10 @@ export function AgentChat({ isNew }: AgentChatProps) {
   const [input, setInput] = useState('');
   const [step, setStep] = useState<FlowStep>('initial');
   const [isTyping, setIsTyping] = useState(false);
+  const [attachOpen, setAttachOpen] = useState(false);
+  const attachBtnRef = useRef<HTMLButtonElement>(null);
+  const welcomeAttachBtnRef = useRef<HTMLButtonElement>(null);
+  const [welcomeAttachOpen, setWelcomeAttachOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -201,18 +206,21 @@ export function AgentChat({ isNew }: AgentChatProps) {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  rows={4}
                 />
                 <div className="agent-chat__welcome-actions">
-                  <button className="agent-chat__attach-btn">
-                    <i className="fa-solid fa-paperclip" />
+                  <button
+                    ref={welcomeAttachBtnRef}
+                    className="agent-chat__attach-btn"
+                    onClick={() => setWelcomeAttachOpen(v => !v)}
+                  >
+                    <i className="far fa-plus" />
                   </button>
                   <button
                     className={`agent-chat__send-btn ${input.trim() ? 'agent-chat__send-btn--active' : ''}`}
                     onClick={handleSend}
                     disabled={!input.trim()}
                   >
-                    <i className="fa-solid fa-paper-plane" />
+                    <i className="fas fa-arrow-up" />
                   </button>
                 </div>
               </div>
@@ -234,27 +242,44 @@ export function AgentChat({ isNew }: AgentChatProps) {
         </div>
 
         {!isEmptyInitial && (
-          <div className="agent-chat__input-bar">
-            <button className="agent-chat__attach-btn">
-              <i className="fa-solid fa-paperclip" />
-            </button>
-            <input
-              className="agent-chat__input"
-              placeholder="Type anything"
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-            />
-            <button
-              className={`agent-chat__send-btn ${input.trim() ? 'agent-chat__send-btn--active' : ''}`}
-              onClick={handleSend}
-              disabled={!input.trim()}
-            >
-              <i className="fa-solid fa-paper-plane" />
-            </button>
+          <div className="agent-chat__input-row">
+            <div className="agent-chat__input-bar">
+              <button
+                ref={attachBtnRef}
+                className="agent-chat__attach-btn"
+                onClick={() => setAttachOpen(v => !v)}
+              >
+                <i className="far fa-plus" />
+              </button>
+              <input
+                className="agent-chat__input"
+                placeholder="Type anything"
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+              />
+              <button
+                className={`agent-chat__send-btn ${input.trim() ? 'agent-chat__send-btn--active' : ''}`}
+                onClick={handleSend}
+                disabled={!input.trim()}
+              >
+                <i className="fas fa-arrow-up" />
+              </button>
+            </div>
           </div>
         )}
       </main>
+
+      <AttachDropdown
+        anchorEl={welcomeAttachBtnRef.current}
+        open={welcomeAttachOpen}
+        onClose={() => setWelcomeAttachOpen(false)}
+      />
+      <AttachDropdown
+        anchorEl={attachBtnRef.current}
+        open={attachOpen}
+        onClose={() => setAttachOpen(false)}
+      />
     </div>
   );
 }

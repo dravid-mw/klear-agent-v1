@@ -1,17 +1,57 @@
 /* ── ChatPanel — left-side AI chat column in split views ── */
 
 .chat-panel {
-  width: 300px;
-  min-width: 280px;
-  max-width: 320px;
+  /* width is set via inline style (resizable); defaults to 450px */
+  min-width: 400px;
+  max-width: 900px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  background: var(--color-white);
+  background: linear-gradient(80deg, var(--palette-secondary-light, rgba(247, 230, 243, 0.30)) 0%, var(--palette-primary-light, rgba(224, 241, 242, 0.30)) 100%);
   border-right: 1px solid var(--color-border);
   overflow: hidden;
-  height: 100%;      /* fills app-shell height */
+  height: 100%;
   min-height: 0;
+  position: relative;
+}
+
+/* ── Resize handle ── */
+.chat-panel__resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.chat-panel__resize-handle:hover {
+  background: rgba(34, 153, 204, 0.10);
+}
+.chat-panel__resize-handle:hover .chat-panel__resize-grip span,
+.chat-panel__resize-handle:active .chat-panel__resize-grip span {
+  background: var(--color-primary);
+}
+
+/* 2-column × 3-row dot grip */
+.chat-panel__resize-grip {
+  display: grid;
+  grid-template-columns: 3px 3px;
+  grid-template-rows: repeat(3, 3px);
+  gap: 3px;
+  pointer-events: none;
+}
+.chat-panel__resize-grip span {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-gray-light-mid);
+  transition: background 0.15s;
 }
 
 .chat-panel__messages {
@@ -36,13 +76,21 @@
 
 /* ── Input row ── */
 .chat-panel__input-row {
+  padding: 12px;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+/* Pill-shaped input bar */
+.chat-panel__input-bar {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-3);
-  border-top: 1px solid var(--color-border);
+  gap: 12px;
+  padding: 12px;
   background: var(--color-white);
-  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50px;
+  box-shadow: 0px 5px 10px -5px rgba(0, 0, 0, 0.10);
 }
 
 .chat-panel__input {
@@ -50,51 +98,53 @@
   border: none;
   outline: none;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-dark);
   background: transparent;
   min-width: 0;
 }
-.chat-panel__input::placeholder { color: var(--color-text-muted); }
+.chat-panel__input::placeholder { color: var(--color-text-secondary); }
 
+/* + button (left) */
 .chat-panel__attach-btn {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-muted);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-full);
+  background: var(--color-white);
+  border: 1px solid var(--color-text-slate);
+  border-radius: 18px;
   flex-shrink: 0;
-  font-size: 11px;
-  transition: all 0.15s;
+  font-size: 14.4px;
+  color: var(--color-text-slate);
   cursor: pointer;
-  background: none;
+  transition: color 0.15s, border-color 0.15s;
 }
 .chat-panel__attach-btn:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--color-gray-darkest);
+  border-color: var(--color-gray-darkest);
 }
 
+/* Send button (right) */
 .chat-panel__send-btn {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  color: var(--color-text-muted);
-  background: var(--color-bg);
+  border-radius: 18px;
+  font-size: 14.4px;
+  color: var(--color-gray-light);
+  background: var(--color-gray-lighter);
   flex-shrink: 0;
   border: none;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 .chat-panel__send-btn--active {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-white);
 }
 .chat-panel__send-btn:disabled {
   cursor: default;

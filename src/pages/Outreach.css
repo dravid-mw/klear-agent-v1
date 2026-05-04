@@ -3,12 +3,104 @@
   min-height: 0;   /* allow flex children to scroll */
 }
 
+/* ── Top bar: tabs + automation controls ── */
+.outreach-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  padding: 0 20px 0 0;
+  gap: 12px;
+}
+
+/* Tab strip */
 .outreach-tabs {
   display: flex;
-  gap: 0;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-white);
+  align-items: stretch;
+  height: 48px;
+  flex: 1;
+}
+
+.outreach-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 18px;
+  height: 100%;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  position: relative;
+}
+
+.outreach-tab i {
+  font-size: 12.8px;
+  color: var(--color-text-muted);
+  transition: color 0.15s;
+}
+
+.outreach-tab:hover {
+  color: var(--color-dark);
+}
+.outreach-tab:hover i { color: var(--color-dark); }
+
+.outreach-tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+.outreach-tab--active i { color: var(--color-primary); }
+
+/* Automation dot on Sequences tab */
+.outreach-tab__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
   flex-shrink: 0;
+}
+
+/* Controls inside the automation bar */
+.outreach-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Automation status chip */
+.outreach-automation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  user-select: none;
+}
+.outreach-automation-chip i { font-size: 12.8px; }
+
+/* Active / automated state */
+.outreach-automation-chip--on {
+  background: var(--color-success-light);
+  border-color: var(--color-success);
+  color: var(--color-success);
 }
 
 .outreach-tab {
@@ -33,7 +125,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-5);
+  padding: 12px 28px;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-border);
   flex-shrink: 0;
@@ -42,23 +134,23 @@
 .outreach-stats-bar__count {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: 8px;
 }
 
 .outreach-stats-bar__num {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 19.2px;
   font-weight: 700;
   color: var(--color-dark);
 }
 
 .outreach-stats-bar__label {
-  font-size: 12px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
 }
 
 .outreach-filter-btn {
-  font-size: 12px;
+  font-size: 12.8px;
   font-family: var(--font-heading);
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -67,23 +159,32 @@
   padding: 5px 10px;
 }
 
+/* 28px padding wrapper — stats bar stays outside as a full-width header */
+.outreach-body-wrap {
+  flex: 1;
+  padding: 28px;
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .outreach-body {
   flex: 1;
   display: flex;
   overflow: hidden;
   min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
 }
 
-/* Padded single-column panels scroll vertically */
-.outreach-body--padded {
-  overflow-y: auto;
-  min-height: 0;
-}
+/* Padded single-column panels — full definition below */
 
 /* Influencer list */
 .outreach-inf-list {
-  width: 200px;
-  min-width: 200px;
+  width: 300px;
+  min-width: 300px;
   flex-shrink: 0;
   border-right: 1px solid var(--color-border);
   overflow-y: auto;
@@ -96,7 +197,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-3) var(--space-3);
-  font-size: 12px;
+  font-size: 12.8px;
   font-family: var(--font-heading);
   font-weight: 600;
   color: var(--color-dark);
@@ -115,7 +216,8 @@
 
 .outreach-inf-item {
   display: flex;
-  gap: var(--space-2);
+  align-items: center;
+  gap: 8px;
   padding: 10px var(--space-3);
   cursor: pointer;
   border-bottom: 1px solid var(--color-border);
@@ -134,20 +236,24 @@
 }
 
 .outreach-inf-item__name {
-  font-size: 12px;
+  font-size: 12.8px;
   font-weight: 600;
   font-family: var(--font-heading);
   color: var(--color-dark);
 }
 
+.outreach-inf-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
 .outreach-inf-item__email {
-  font-size: 10px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   margin-top: 1px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 130px;
 }
 
 .outreach-inf-item__email--missing {
@@ -176,17 +282,17 @@
 .outreach-email__subject-row {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
 }
 
 .outreach-email__subject-label {
-  font-size: 12px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   font-family: var(--font-body);
 }
 
 .outreach-email__subject {
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 600;
   font-family: var(--font-heading);
   color: var(--color-dark);
@@ -204,7 +310,7 @@
   outline: none;
   padding: var(--space-4);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.4px;
   color: var(--color-dark);
   line-height: 1.7;
   resize: none;
@@ -216,7 +322,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-3);
+  gap: 12px;
   padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--color-border);
   background: var(--color-white);
@@ -226,13 +332,13 @@
 .outreach-send-all-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 12.8px;
   font-family: var(--font-heading);
   font-weight: 600;
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-lg);
   padding: 8px 14px;
   transition: all 0.15s;
 }
@@ -241,16 +347,32 @@
 .outreach-send-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 12.8px;
   padding: 8px 20px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-lg);
 }
 
 /* ── Padded body variant (non-split panels) ── */
 .outreach-body--padded {
-  padding: var(--space-5);
+  flex: 1 0 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;      /* children fill full width */
+  gap: 28px;
+  padding: 28px;
   overflow-y: auto;
+  min-height: 0;
+}
+
+/* Multi-row header variant (To: + Subject: stacked) */
+.outreach-email__header-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
 }
 
 /* ── Empty state ── */
@@ -260,22 +382,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
+  gap: 12px;
   color: var(--color-text-muted);
   padding: var(--space-8);
 }
 .outreach-empty-panel__icon {
-  font-size: 36px;
+  font-size: 24px;
   color: var(--color-border);
 }
 .outreach-empty-panel__title {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 14.4px;
   font-weight: 700;
   color: var(--color-text-secondary);
 }
 .outreach-empty-panel__sub {
-  font-size: 13px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   text-align: center;
   max-width: 280px;
@@ -284,10 +406,10 @@
 /* ── Sequences ── */
 .sequences-list {
   width: 100%;
-  max-width: 680px;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 12px;
 }
 .sequences-list__header {
   display: flex;
@@ -297,8 +419,8 @@
 }
 .sequences-list__title {
   font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--text-section-title);
+  font-weight: 400;
   color: var(--color-dark);
 }
 .sequence-card {
@@ -312,26 +434,26 @@
 }
 .sequence-card__name {
   font-family: var(--font-heading);
-  font-size: 13.5px;
+  font-size: 12.8px;
   font-weight: 600;
   color: var(--color-dark);
   margin-bottom: 4px;
 }
 .sequence-card__meta {
   display: flex;
-  gap: var(--space-4);
-  font-size: 12px;
+  gap: 20px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
 }
 .sequence-card__meta i { margin-right: 4px; }
 .sequence-card__right {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
 }
 .sequence-badge {
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12.8px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: var(--radius-full);
@@ -346,15 +468,15 @@
 /* ── Follow Ups ── */
 .followups-list {
   width: 100%;
-  max-width: 680px;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 8px;
 }
 .followup-row {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -370,12 +492,12 @@
 .followup-row__info { flex: 1; min-width: 0; }
 .followup-row__name {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 600;
   color: var(--color-dark);
 }
 .followup-row__meta {
-  font-size: 11px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   margin-top: 2px;
 }
@@ -384,7 +506,7 @@
 /* ── Replies ── */
 .reply-item {
   display: flex;
-  gap: var(--space-2);
+  gap: 8px;
   padding: 10px var(--space-3);
   cursor: pointer;
   border-bottom: 1px solid var(--color-border);
@@ -396,15 +518,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: 8px;
 }
 .reply-item__time {
-  font-size: 10px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   flex-shrink: 0;
 }
 .reply-item__preview {
-  font-size: 11px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
   margin-top: 2px;
   white-space: nowrap;
@@ -429,13 +551,13 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 12px;
 }
 .reply-bubble {
   max-width: 75%;
   padding: 10px 14px;
   border-radius: 4px 18px 18px 18px;
-  font-size: 13px;
+  font-size: 14.4px;
   line-height: 1.55;
 }
 .reply-bubble--inbound {
@@ -449,7 +571,435 @@
   border: none;
   outline: none;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.4px;
   color: var(--color-dark);
   background: transparent;
+}
+
+/* ── Sequence Builder (Feature 5) ── */
+.seq-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-self: stretch;
+}
+
+.seq-builder__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;        /* always spans full available width */
+}
+
+.seq-builder__header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.seq-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;             /* connectors provide spacing between cards */
+}
+
+.seq-step-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: opacity 0.15s;
+}
+
+.seq-step-card--disabled {
+  opacity: 0.6;
+}
+
+.seq-step-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.seq-step-card__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seq-step-card__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 12.8px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seq-step-card__name {
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.seq-step-card__delay {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.8px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+.seq-step-card__delay i { font-size: 12.8px; }
+
+.seq-step-card__delay-input {
+  width: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 12.8px;
+  font-family: var(--font-body);
+  color: var(--color-dark);
+  background: var(--color-white);
+  outline: none;
+  text-align: center;
+}
+
+.seq-step-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 20px;   /* taller internal spacing */
+}
+
+.seq-step-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seq-step-card__label {
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.seq-step-card__subject,
+.seq-step-card__from {
+  font-size: 12.8px;
+}
+
+/* ── Step connector: vertical line + downward arrow ── */
+.seq-step-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.seq-step-connector__line {
+  width: 2px;
+  flex: 1;
+  background: #dedede;
+}
+
+/* CSS triangle arrowhead pointing down */
+.seq-step-connector__arrow {
+  width: 0;
+  height: 0;
+  border-left:  7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top:   9px solid #dedede;
+}
+
+/* ── Rich Text Editor ── */
+.seq-rte {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s;
+}
+.seq-rte:focus-within {
+  border-color: var(--color-primary);
+}
+
+/* Toolbar — sits below the editor */
+.seq-rte__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  flex-wrap: wrap;
+}
+
+.seq-rte__tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  color: var(--color-text-secondary);
+  font-size: 12.8px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  flex-shrink: 0;
+}
+.seq-rte__tool:hover {
+  background: var(--color-border-light);
+  color: var(--color-dark);
+}
+
+/* Vertical separator in toolbar */
+.seq-rte__sep {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Pushes AI button to the far right */
+.seq-rte__spacer {
+  flex: 1;
+  min-width: 8px;
+}
+
+/* AI Generate button */
+.seq-rte__ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 13px;
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.14s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.seq-rte__ai-btn:hover:not(:disabled) { opacity: 0.88; }
+.seq-rte__ai-btn:disabled             { opacity: 0.65; cursor: default; }
+.seq-rte__ai-btn--loading             { background: var(--color-text-secondary); }
+
+/* Editable content area */
+.seq-rte__editor {
+  min-height: 180px;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 14.4px;
+  color: var(--color-dark);
+  line-height: 1.7;
+  outline: none;
+  overflow-y: auto;
+  background: var(--color-white);
+}
+
+/* Placeholder when empty */
+.seq-rte__editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Lists and links inside the editor */
+.seq-rte__editor ul,
+.seq-rte__editor ol {
+  padding-left: 22px;
+  margin: 6px 0;
+}
+.seq-rte__editor a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ── Toggle switch (shared by Sequence Builder and Agent Settings) ── */
+.settings-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.settings-toggle--on {
+  background: var(--color-primary);
+}
+.settings-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.settings-toggle--on .settings-toggle__knob {
+  left: calc(100% - 18px);
+}
+
+
+/* ── Credit badge inside buttons ── */
+.outreach-credit-badge {
+  margin-left: 6px;
+}
+
+/* Inside primary (blue) buttons — white-on-transparent */
+.outreach-credit-badge--light {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.outreach-credit-badge--light .credit-badge__icon,
+.outreach-credit-badge--light .credit-badge__per {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ────────────────────────────────────────
+   REPLIES — chat thread
+   ──────────────────────────────────────── */
+
+/* Shell: identical flex structure to outreach-email */
+.chat-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+/* Small avatar in the chat header */
+.chat-thread__hdr-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+/* Scrollable messages area */
+.chat-thread__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--color-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.chat-thread__body::-webkit-scrollbar { width: 4px; }
+.chat-thread__body::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Individual chat bubble ── */
+.chat-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 70%;
+}
+
+/* Sent by us: right-aligned */
+.chat-bubble--sent {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+/* Received from influencer: left-aligned */
+.chat-bubble--received {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+/* Bubble body */
+.chat-bubble__body {
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14.4px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.chat-bubble--sent .chat-bubble__body {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble--received .chat-bubble__body {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-dark);
+  border-radius: 4px 18px 18px 18px;
+}
+
+/* Timestamp below bubble */
+.chat-bubble__time {
+  font-size: 12.8px;
+  color: var(--color-text-muted);
+  padding: 0 4px;
+}
+
+/* ── Reply composer bar ── */
+.chat-thread__composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-white);
+  flex-shrink: 0;
+}
+
+.chat-thread__composer-input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 9px 14px;
+  font-family: var(--font-body);
+  font-size: 14.4px;
+  color: var(--color-dark);
+  background: var(--color-bg);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.chat-thread__composer-input:focus {
+  border-color: var(--color-primary);
+  background: var(--color-white);
 }

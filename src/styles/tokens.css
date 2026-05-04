@@ -21,6 +21,7 @@
   --gradient-mira: linear-gradient(135deg, #B627A1, #00827F);
 
   /* ── UI Grays ── */
+  --color-gray-darkest:   #4C4D4F;   /* UI/Gray - Darkest */
   --color-gray:           #AAAAAA;   /* UI/Gray */
   --color-gray-light:     #CCCCCC;   /* UI/Gray - Light */
   --color-gray-light-mid: #DEDEDE;   /* UI/Gray - Light - Mid */
@@ -55,7 +56,7 @@
   --color-tiktok:     #ff0078;
 
   /* ── Surfaces & Borders ── */
-  --color-bg:             #F6F8F9;   /* App background */
+  --color-bg:             #FFFFFF;   /* App background */
   --color-bg-card:        #FFFFFF;
   --color-border:         #DEDEDE;   /* UI/Gray - Light - Mid */
   --color-border-light:   #EEEEEE;   /* UI/Gray - Lighter */
@@ -78,19 +79,19 @@
   --font-icon-brands: 'Font Awesome 6 Brands';
 
   /* DS Text Styles */
-  --text-page-title:    24px;    /* Mulish Bold */
-  --text-section-title: 19px;    /* Mulish Regular */
-  --text-modal-title:   19px;    /* Mulish Bold */
-  --text-inf-name:      20px;    /* Mulish Bold */
-  --text-tab-primary:   16px;    /* Mulish Bold */
-  --text-body1:         14px;    /* Open Sans Regular */
-  --text-link:          14px;    /* Mulish Bold */
+  --text-page-title:    24px;     /* Mulish Bold */
+  --text-section-title: 19.2px;  /* Mulish Regular */
+  --text-modal-title:   19.2px;  /* Mulish Bold */
+  --text-inf-name:      19.2px;  /* Mulish Bold */
+  --text-tab-primary:   14.4px;  /* Mulish Bold */
+  --text-body1:         14.4px;  /* Open Sans Regular */
+  --text-link:          14.4px;  /* Mulish Bold */
   --text-tab-secondary: 14.4px;  /* Mulish Regular/Bold */
   --text-btn-lm:        14.4px;  /* Mulish Bold — Button L & M */
-  --text-body2:         12px;    /* Open Sans Regular */
+  --text-body2:         12.8px;  /* Open Sans Regular */
   --text-btn-s:         12.8px;  /* Mulish Bold — Button S */
   --text-chip:          12.8px;  /* Mulish Medium */
-  --text-post-stats:    13px;    /* Open Sans Regular */
+  --text-post-stats:    12.8px;  /* Open Sans Regular */
 
   /* ── Spacing ── */
   --space-1: 4px;

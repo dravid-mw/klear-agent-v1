@@ -1,7 +1,7 @@
 /* ── Base message row ── */
 .chat-msg {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 14px;
 }
 
@@ -11,12 +11,11 @@
 }
 
 .chat-msg__user-bubble {
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: #EFF8FB;
   border-radius: 18px 18px 4px 18px;
   padding: 10px 14px;
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 14.4px;
   color: var(--color-dark);
   max-width: 82%;
   line-height: 1.55;
@@ -24,8 +23,7 @@
 
 /* File upload bubble */
 .chat-msg__files-bubble {
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: #EFF8FB;
   border-radius: var(--radius-lg);
   padding: var(--space-3);
   max-width: 85%;
@@ -34,7 +32,7 @@
   gap: var(--space-2);
 }
 .chat-msg__files-text {
-  font-size: 13px;
+  font-size: 14.4px;
   color: var(--color-text-secondary);
   white-space: pre-line;
 }
@@ -46,7 +44,7 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: 12.8px;
   color: var(--color-dark);
 }
 .chat-msg__file-thumb {
@@ -72,7 +70,6 @@
   height: 32px;
   min-width: 32px;
   border-radius: 50%;
-  /* Agent purple-light → teal: matches Figma gradient exactly */
   background: linear-gradient(135deg, #6959A2 0%, #28BBBB 100%);
   display: flex;
   align-items: center;
@@ -80,6 +77,8 @@
   flex-shrink: 0;
   margin-top: 2px;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
 }
 
 /* Klear faceted gem logo — ~18×14 px inside the 32 px circle */
@@ -88,8 +87,84 @@
   height: 14px;
   object-fit: contain;
   display: block;
-  /* Ensure crisp rendering at small size */
   image-rendering: -webkit-optimize-contrast;
+}
+
+/* ── Loading avatar — spinning Mira gradient ring ─── */
+
+/* Outer ring wrapper — the spinning conic gradient lives here */
+.agent-avatar-ring {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The animated gradient ring via conic-gradient pseudo-element */
+.agent-avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #B627A1 0%,
+    #6959A2 20%,
+    #28BBBB 45%,
+    #00827F 60%,
+    #28BBBB 75%,
+    #B627A1 100%
+  );
+  animation: avatar-ring-spin 1.6s linear infinite;
+}
+
+/* Thin gap between ring and avatar — 2px white gap for visual separation */
+.agent-avatar-ring::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  /* Matches the lightest stop of the chat panel gradient so it blends */
+  background: #f0eff6;
+  z-index: 0;
+}
+
+/* Avatar sits above the gap mask */
+.agent-avatar-ring .agent-avatar {
+  margin-top: 0;
+  z-index: 1;
+  animation: avatar-breathe 1.6s ease-in-out infinite;
+}
+
+/* Logo breathes and subtly shifts — matches the 9-frame Figma sequence */
+.agent-avatar__logo--anim {
+  animation: logo-breathe 1.6s ease-in-out infinite;
+}
+
+/* ── Keyframes ── */
+
+@keyframes avatar-ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes avatar-breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.06); }
+}
+
+@keyframes logo-breathe {
+  0%   { opacity: 1;    transform: scale(1)    rotate(0deg);  }
+  25%  { opacity: 0.75; transform: scale(0.88) rotate(-6deg); }
+  55%  { opacity: 0.95; transform: scale(1.12) rotate(4deg);  }
+  80%  { opacity: 0.85; transform: scale(0.96) rotate(-2deg); }
+  100% { opacity: 1;    transform: scale(1)    rotate(0deg);  }
 }
 
 /* ── Agent body ────────────────────────────────────── */
@@ -105,8 +180,8 @@
 .chat-msg__action-complete {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 12.8px;
   color: var(--color-success);
   font-weight: 700;
   font-family: var(--font-heading);
@@ -118,7 +193,7 @@
   /* UI/Gray-Lightest bg, no border, rounded except top-left */
   background: var(--color-gray-lightest);
   border-radius: 0 20px 20px 20px;
-  box-shadow: 0 5px 10px -5px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
   padding: 16px 20px;
   max-width: 92%;
   display: flex;
@@ -130,12 +205,12 @@
 .chat-msg__thinking {
   display: flex;
   flex-direction: row;
-  gap: 5px;
+  gap: 4px;
   align-items: center;
   /* Same bubble style */
   background: var(--color-gray-lightest);
   border-radius: 0 20px 20px 20px;
-  box-shadow: 0 5px 10px -5px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
   padding: 14px 18px;
   width: fit-content;
 }
@@ -157,7 +232,7 @@
 /* ── Message text ── */
 .chat-msg__text {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 14.4px;
   color: var(--color-text-main);
   line-height: 1.6;
   white-space: pre-line;   /* preserve \n in multi-line messages */
@@ -170,7 +245,7 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: 10px 12px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.4px;
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin: 0;
@@ -180,15 +255,15 @@
 .chat-msg__cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   margin-top: 6px;
   align-self: flex-start;
   padding: 9px 18px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-lg);
   background: var(--color-primary);
   color: white;
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12.8px;
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -196,7 +271,7 @@
   white-space: nowrap;
 }
 .chat-msg__cta-btn:hover { background: var(--color-primary-hover); }
-.chat-msg__cta-btn i { font-size: 11px; }
+.chat-msg__cta-btn i { font-size: 12.8px; }
 
 /* ── Options (radio group) ── */
 .chat-msg__options {
@@ -210,7 +285,7 @@
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.4px;
   color: var(--color-dark);
   cursor: pointer;
 }
@@ -223,7 +298,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 4px 8px;
-  font-size: 13px;
+  font-size: 14.4px;
   width: 160px;
   outline: none;
   font-family: var(--font-body);
@@ -240,7 +315,7 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-family: var(--font-heading);
   font-weight: 700;
   border-radius: var(--radius-sm);
@@ -248,8 +323,151 @@
   transition: all 0.15s;
   border: none;
 }
-.btn--sm { font-size: 12px; padding: 5px 12px; }
+.btn--sm { font-size: 12.8px; padding: 5px 12px; }
 .btn--primary { background: var(--color-primary); color: white; }
 .btn--primary:hover { background: var(--color-primary-hover); }
-.btn--ghost { background: transparent; color: var(--color-text-secondary); font-size: 12px; }
+.btn--ghost { background: transparent; color: var(--color-text-secondary); font-size: 12.8px; }
 .btn--ghost:hover { color: var(--color-text); }
+
+/* ── Discovery summary bullet list ── */
+.discovery-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.discovery-summary__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--color-dark);
+  line-height: 1.4;
+}
+
+.discovery-summary__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.discovery-summary__icon {
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+.discovery-summary__flag {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.discovery-summary__text {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* ── Vetting analysis CTA card ── */
+.vetting-card {
+  background: var(--color-white);
+  border-radius: 20px;
+  padding: 16px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vetting-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.vetting-card__item--done { cursor: default; opacity: 0.7; }
+
+.vetting-card__item-hd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+}
+
+.vetting-card__item-hd .far {
+  font-size: 14.4px;
+  flex-shrink: 0;
+}
+.vetting-card__cb--on  { color: #2299cc; }
+.vetting-card__cb--off { color: #8091a5; }
+
+.vetting-card__item-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14.4px;
+  color: #525352;
+  white-space: nowrap;
+}
+
+.vetting-card__item-desc {
+  font-family: var(--font-body);
+  font-size: 12.8px;
+  color: #525352;
+  line-height: 1.5;
+  margin: 0;
+  padding-left: 22px; /* aligns under label */
+}
+
+.vetting-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vetting-card__start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 8px 14px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14.4px;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vetting-card__start-btn i { font-size: 12.8px; }
+
+.vetting-card__skip-btn {
+  height: 36px;
+  padding: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14.4px;
+  color: #8091a5;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vetting-card__skip-btn:hover { color: var(--color-dark); }
+
+.vetting-card__confirmed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 13.6px;
+  font-weight: 600;
+  color: var(--color-success);
+  padding: 4px 0;
+}
+.vetting-card__confirmed i { font-size: 14.4px; }

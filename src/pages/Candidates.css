@@ -54,37 +54,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
+  padding: 16px 28px;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-border);
   flex-shrink: 0;
-  gap: var(--space-4);
+  gap: 20px;
   flex-wrap: wrap;
 }
 
-.candidates-header__title {
-  font-family: var(--font-heading);
-  font-size: var(--text-modal-title);
-  font-weight: 700;
-  color: var(--color-dark);
+.candidates-header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .candidates-header__right {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 8px;
   flex-wrap: wrap;
-}
-
-.candidates-header__stats {
-  display: flex;
-  gap: var(--space-3);
 }
 
 .candidates-header__stat {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-size: var(--text-body2);
   font-family: var(--font-body);
   color: var(--color-text-secondary);
@@ -103,20 +97,21 @@
 
 /* Candidates List — scrollable region */
 .candidates-list {
-  flex: 1;
+  flex: 1 0 0;
+  align-self: stretch;
   overflow-y: auto;
   min-height: 0;   /* required for flex scroll to work */
-  padding: var(--space-3) var(--space-4);
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 20px;
 }
 
 /* Influencer Card */
 .inf-card {
   padding: var(--space-3) var(--space-4);
   display: flex;
-  gap: var(--space-4);
+  gap: 20px;
   transition: box-shadow 0.15s;
 }
 .inf-card:hover { box-shadow: var(--shadow-md); }
@@ -125,7 +120,7 @@
 
 .inf-card__left {
   display: flex;
-  gap: var(--space-3);
+  gap: 12px;
   flex: 0 0 250px;
   min-width: 0;
 }
@@ -161,7 +156,7 @@
 }
 
 .platform-icon {
-  font-size: 11px;
+  font-size: 12.8px;
   color: var(--color-text-muted);
 }
 .platform-icon--instagram { color: #f087b1; }
@@ -172,7 +167,7 @@
 
 .inf-card__stats {
   display: flex;
-  gap: var(--space-3);
+  gap: 12px;
   margin-top: 3px;
   flex-wrap: wrap;
 }
@@ -180,11 +175,11 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12.8px;
   color: var(--color-text-secondary);
   font-family: var(--font-body);
 }
-.inf-card__stats i { font-size: 9px; color: var(--color-text-muted); }
+.inf-card__stats i { font-size: 12.8px; color: var(--color-text-muted); }
 .inf-card__score { font-weight: 700; color: var(--color-dark) !important; }
 
 .inf-card__actions {
@@ -202,7 +197,7 @@
   justify-content: center;
   border: 1.5px solid var(--color-border);
   color: var(--color-text-muted);
-  font-size: 11px;
+  font-size: 12.8px;
   transition: all 0.15s;
 }
 .inf-card__btn--approve:hover,
@@ -217,6 +212,16 @@
   color: var(--color-danger);
   background: var(--color-danger-light);
 }
+.inf-card__btn--remove {
+  opacity: 0.55;
+  font-size: 11px;
+}
+.inf-card__btn--remove:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+  opacity: 1;
+}
 
 /* Right side */
 .inf-card__right {
@@ -229,19 +234,19 @@
 .inf-card__category-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 12.8px;
   font-weight: 700;
   font-family: var(--font-heading);
   color: #E88A00;
   margin-bottom: 5px;
 }
-.inf-card__category-badge i { font-size: 9px; }
+.inf-card__category-badge i { font-size: 12.8px; }
 
 .inf-card__score-badge {
   background: var(--color-primary);
   color: white;
-  font-size: 10px;
+  font-size: 12.8px;
   padding: 2px 7px;
   border-radius: var(--radius-full);
   font-weight: 700;
@@ -249,7 +254,7 @@
 }
 
 .inf-card__reasoning {
-  font-size: 11px;
+  font-size: 12.8px;
   color: var(--color-text-secondary);
   line-height: 1.5;
   margin-bottom: var(--space-2);
@@ -261,7 +266,7 @@
 
 .inf-card__criteria {
   display: flex;
-  gap: var(--space-1);
+  gap: 4px;
   flex-wrap: wrap;
 }
 
@@ -269,7 +274,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12.8px;
   color: var(--color-text-secondary);
   background: var(--color-gray-lightest);
   border: 1px solid var(--color-border-light);
@@ -277,11 +282,80 @@
   padding: 3px 8px;
   font-family: var(--font-body);
 }
-.inf-card__criterion i { font-size: 8px; color: var(--color-primary); }
+.inf-card__criterion i { font-size: 12.8px; color: var(--color-primary); }
+
+/* ── Vetting Score Card (Feature 4) ── */
+.inf-card__vetting-bar {
+  width: 100%;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-2);
+  margin-top: 4px;
+}
+
+.inf-card__vetting-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12.8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 2px 0;
+}
+.inf-card__vetting-toggle:hover { color: var(--color-primary); }
+
+.inf-card__vetting-toggle i:first-child {
+  color: var(--color-primary);
+  font-size: 12.8px;
+}
+
+.inf-card__vetting-warn {
+  color: #E88A00;
+  font-size: 12.8px;
+}
+
+.inf-card__vetting-chevron {
+  font-size: 12.8px;
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.inf-card__vetting-scores {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 8px 0 2px;
+}
+
+.vetting-score-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
+}
+
+.vetting-score-item__label {
+  font-size: 12.8px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.vetting-score-item__val {
+  font-size: 12.8px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+}
+
+.vetting--green { color: var(--color-success); }
+.vetting--amber { color: #E88A00; }
+.vetting--red   { color: var(--color-danger); }
 
 /* Footer */
 .candidates-footer {
-  padding: var(--space-3) var(--space-5);
+  padding: 12px 28px;
   background: var(--color-white);
   border-top: 1px solid var(--color-border);
   display: flex;

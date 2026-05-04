@@ -1,0 +1,74 @@
+/* ── Klear DS Tooltip ── */
+
+/* Transparent wrapper — full width so it fits into the sidebar flex column */
+.tooltip-wrap {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tooltip bubble — fixed so it escapes overflow: hidden on the sidebar */
+.ds-tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  background: var(--color-text);        /* #333333 */
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);      /* 4px */
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: var(--shadow-md);
+  animation: ds-tooltip-in 0.12s ease;
+}
+
+/* Left-pointing arrow */
+.ds-tooltip__arrow {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-right-color: var(--color-text);
+}
+
+@keyframes ds-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* ── Above placement ── */
+.ds-tooltip--above {
+  transform: translateX(-50%) translateY(-100%);
+  animation: ds-tooltip-above-in 0.12s ease;
+}
+
+/* Down-pointing arrow for above placement */
+.ds-tooltip__arrow--down {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--color-text);
+}
+
+@keyframes ds-tooltip-above-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(calc(-100% + 6px)); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(-100%); }
+}

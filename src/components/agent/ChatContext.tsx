@@ -20,7 +20,13 @@ import {
   getAgentResponse,
   CONTEXT_INITIAL_MESSAGES,
   type AgentContext,
+  type AppAction,
 } from './agentBrain';
+
+// ── Automation types ───────────────────────────────────────────────────────────
+
+export type AutomationStage = 'Discover' | 'Vet' | 'Outreach' | 'Negotiate' | 'Invite';
+export type AutomationMode = 'off' | 'needs_approval' | 'autopilot';
 
 // ── Context shape ─────────────────────────────────────────────────────────────
 
@@ -33,7 +39,17 @@ interface ChatContextValue {
   sendUserMessage: (text: string, context: AgentContext) => void;
   /** Inject a CTA / action message from the page (e.g. "Move 5 to Shortlist"). */
   injectMessage: (msg: Message) => void;
+  /** Current automation settings per stage. */
+  automationSettings: Record<AutomationStage, AutomationMode>;
+  /** Update a single stage's automation mode. */
+  updateAutomationSetting: (stage: AutomationStage, value: AutomationMode) => void;
+  /** Undo the last action — appends an agent confirmation message. */
+  undoLastAction: () => void;
+  /** Register a listener for agent actions; returns unsubscribe function. */
+  onAgentAction: (cb: (action: AppAction) => void) => () => void;
 }
+
+export type { AppAction };
 
 const ChatCtx = createContext<ChatContextValue | null>(null);
 
@@ -46,6 +62,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const seenContexts = useRef<Set<AgentContext>>(new Set());
   // Track injected CTA message IDs so we don't duplicate
   const injectedIds = useRef<Set<string>>(new Set());
+  // Action listeners
+  const actionListeners = useRef<Array<(a: AppAction) => void>>([]);
+
+  // Automation settings state
+  const [automationSettings, setAutomationSettings] = useState<Record<AutomationStage, AutomationMode>>({
+    Discover:  'autopilot',
+    Vet:       'autopilot',
+    Outreach:  'autopilot',
+    Negotiate: 'needs_approval',
+    Invite:    'needs_approval',
+  });
 
   const append = useCallback((msgs: Message[]) => {
     setMessages(prev => [...prev, ...msgs]);
@@ -76,8 +103,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setTimeout(() => {
       setIsTyping(false);
       const reply = getAgentResponse(text, context);
-      setMessages(prev => [...prev, reply]);
+      setMessages(prev => [...prev, reply.message]);
+      if (reply.action) {
+        actionListeners.current.forEach(cb => cb(reply.action!));
+      }
     }, delay);
+  }, []);
+
+  /** Register a listener for agent actions; returns unsubscribe function. */
+  const onAgentAction = useCallback((cb: (action: AppAction) => void) => {
+    actionListeners.current.push(cb);
+    return () => {
+      actionListeners.current = actionListeners.current.filter(x => x !== cb);
+    };
   }, []);
 
   /** Inject a CTA message (e.g. "Move 5 to Shortlist") — idempotent by msg.id. */
@@ -94,8 +132,43 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /** Update automation setting for a stage; if 'needs_approval', append agent message. */
+  const updateAutomationSetting = useCallback((stage: AutomationStage, value: AutomationMode) => {
+    setAutomationSettings(prev => ({ ...prev, [stage]: value }));
+    if (value === 'needs_approval') {
+      const agentMsg: Message = {
+        id: `automation-${stage}-${Date.now()}`,
+        role: 'agent',
+        type: 'text',
+        content: `Got it — I'll pause before running the ${stage} stage and wait for your approval.`,
+      };
+      setMessages(prev => [...prev, agentMsg]);
+    }
+  }, []);
+
+  /** Undo last action — appends agent confirmation. */
+  const undoLastAction = useCallback(() => {
+    const agentMsg: Message = {
+      id: `undo-${Date.now()}`,
+      role: 'agent',
+      type: 'text',
+      content: "Done — I've undone the last action. The affected influencer's status has been rolled back.",
+    };
+    setMessages(prev => [...prev, agentMsg]);
+  }, []);
+
   return (
-    <ChatCtx.Provider value={{ messages, isTyping, activateContext, sendUserMessage, injectMessage }}>
+    <ChatCtx.Provider value={{
+      messages,
+      isTyping,
+      activateContext,
+      sendUserMessage,
+      injectMessage,
+      automationSettings,
+      updateAutomationSetting,
+      undoLastAction,
+      onAgentAction,
+    }}>
       {children}
     </ChatCtx.Provider>
   );

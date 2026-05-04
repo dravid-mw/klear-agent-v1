@@ -1,0 +1,109 @@
+/* ── Klear DS — View Controls DropDown (Figma 5410:3122 / 5410:3123) ── */
+
+/* ── Trigger pill ── */
+.view-control-dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f6f8f9;
+  border: none;
+  border-radius: 23px;
+  padding: 12px 12px 12px 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.view-control-dd:hover,
+.view-control-dd--open {
+  background: var(--color-border-light);
+}
+
+/* Muted regular prefix — "Sort by", "Show" */
+.view-control-dd__label {
+  font-family: var(--font-heading);
+  font-size: 14.4px;
+  font-weight: 400;
+  color: #8091a5;
+}
+
+/* Bold current value */
+.view-control-dd__value {
+  font-family: var(--font-heading);
+  font-size: 14.4px;
+  font-weight: 700;
+  color: #8091a5;
+}
+
+/* Chevron */
+.view-control-dd__icon {
+  font-size: 12.8px;
+  color: #8091a5;
+  margin-left: 4px;
+  transition: transform 0.18s ease;
+}
+.view-control-dd__icon--up {
+  transform: rotate(180deg);
+}
+
+/* ── Portal dropdown menu ── */
+.vcd-menu {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: 0px 5px 10px -5px rgba(0, 0, 0, 0.20);
+  z-index: 1200;
+  overflow: hidden;
+  animation: vcd-menu-in 0.14s ease;
+  min-width: 220px; /* trigger width applied inline; this is the floor */
+}
+
+@keyframes vcd-menu-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Menu row */
+.vcd-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.vcd-menu__item:last-child {
+  border-bottom: none;
+}
+.vcd-menu__item:hover {
+  background: var(--color-gray-lightest);
+}
+
+/* Selected row */
+.vcd-menu__item--selected {
+  background: #f6f8f9;
+}
+.vcd-menu__item--selected:hover {
+  background: #f6f8f9;
+}
+
+/* Item text */
+.vcd-menu__item-label {
+  font-family: var(--font-heading);
+  font-size: 14.4px;
+  font-weight: 400;
+  color: var(--color-dark);
+  white-space: nowrap;
+}
+.vcd-menu__item--selected .vcd-menu__item-label {
+  font-weight: 700;
+  color: #8091a5;
+}
+
